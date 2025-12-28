@@ -8,6 +8,8 @@ services:
     environment:
       APP_MY: 1
       APP_DEBUG: 0
+    env_file:
+      - stack.env
     networks:
       - nginx-proxy-manager_default
 
@@ -18,6 +20,8 @@ services:
     environment:
       APP_MY: 11
       APP_DEBUG: 10
+    env_file:
+      - stack.env
     networks:
       - nginx-proxy-manager_default
 
