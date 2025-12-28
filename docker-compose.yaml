@@ -1,0 +1,19 @@
+
+services:
+  php-app:
+    build:
+      dockerfile: ./docker/nginx/Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      APP_MY: 1
+      APP_DEBUG: 0
+
+
+  php-fpm:
+    build:
+      dockerfile: ./docker/php-fpm/Dockerfile
+
+    environment:
+      APP_MY: 11
+      APP_DEBUG: 10
