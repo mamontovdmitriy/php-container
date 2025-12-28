@@ -4,16 +4,23 @@ services:
     build:
       dockerfile: ./docker/nginx/Dockerfile
     ports:
-      - "8080:80"
+      - "8082:80"
     environment:
       APP_MY: 1
       APP_DEBUG: 0
+    networks:
+      - nginx-proxy-manager_default
 
 
   php-fpm:
     build:
       dockerfile: ./docker/php-fpm/Dockerfile
-
     environment:
       APP_MY: 11
       APP_DEBUG: 10
+    networks:
+      - nginx-proxy-manager_default
+
+networks:
+  nginx-proxy-manager_default:
+    external: true
